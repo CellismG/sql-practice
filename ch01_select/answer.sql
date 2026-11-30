@@ -1,4 +1,4 @@
--- Q1 REGONテーブルのすべての列、すべての行を表示する。
+-- Q1 REGIONテーブルのすべての列、すべての行を表示する。
 
 SELECT *
 FROM REGION;
