@@ -13,3 +13,9 @@ FROM NATION;
 SELECT C_NAME, C_ACCTBAL
 FROM CUSTOMER
 LIMIT 10;
+
+-- Q4 PART表から、部品名（P_NAME）と小売価格（P_RETAILPRICE）を、列名を part_name・price に変えて10件表示してください。
+
+SELECT P_NAME AS part_name, P_RETAILPRICE AS price
+FROM PART
+LIMIT 10;
