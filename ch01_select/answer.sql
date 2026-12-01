@@ -24,3 +24,9 @@ LIMIT 10;
 
 SELECT DISTINCT C_MKTSEGMENT
 FROM CUSTOMER;
+
+-- Q6 PART表から、部品名・小売価格・小売価格を1.1倍した値（列名 price_up）を10件表示してください。
+
+SELECT P_RETAILPRICE, P_RETAILPRICE * 1.1 AS price_up
+FROM PART
+LIMIT 10;
