@@ -30,3 +30,21 @@ SELECT O_ORDERPRIORITY,
 FROM ORDERS
 GROUP BY O_ORDERPRIORITY
 ORDER BY O_ORDERPRIORITY;
+
+--Q37 ORDERS表で、注文年とステータスの組み合わせごとの件数を、年・ステータスの順に表示してください。
+
+SELECT YEAR(O_ORDERDATE) AS order_year,
+    O_ORDERSTATUS,
+    COUNT(*) AS order_cnt
+FROM ORDERS
+GROUP BY YEAR(O_ORDERDATE), O_ORDERSTATUS
+ORDER BY 1, 2;
+
+--Q38 CUSTOMER表で、国番号（C_NATIONKEY）ごとの顧客数を出し、6000人より多い国だけを表示してください。
+
+SELECT C_NATIONKEY AS cunstomer_cnt, COUNT(*)
+FROM CUSTOMER
+GROUP BY C_NATIONKEY
+HAVING COUNT(*) > 6000;
+
+--Q39 ORDERS表で、1996年の注文だけを対象に、顧客ごとの注文件数を出し、5件以上の顧客を件数の多い順に20件表示してください。
