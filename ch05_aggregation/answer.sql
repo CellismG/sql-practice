@@ -48,3 +48,20 @@ GROUP BY C_NATIONKEY
 HAVING COUNT(*) > 6000;
 
 --Q39 ORDERS表で、1996年の注文だけを対象に、顧客ごとの注文件数を出し、5件以上の顧客を件数の多い順に20件表示してください。
+
+SELECT O_CUSTKEY, COUNT(*) AS order_cnt
+FROM ORDERS 
+WHERE YEAR(O_ORDERDATE) = 1996
+GROUP BY O_CUSTKEY
+HAVING COUNT(*) >= 5
+ORDER BY COUNT(*) DESC
+LIMIT 20;
+
+--Q40 ORDERS表で、注文年ごとに、ステータスが F の件数（f_cnt）と、それ以外の件数（other_cnt）を、年の順に表示してください。
+
+SELECT YEAR(O_ORDERDATE) AS order_year,
+  SUM(CASE WHEN O_ORDERSTATUS = 'F' THEN 1 ELSE 0 END) AS f_cnt,
+  SUM(CASE WHEN O_ORDERSTATUS <> 'F' THEN 1 ELSE 0 END) AS other_cnt
+FROM ORDERS
+GROUP BY order_year
+ORDER BY order_year DESC;
