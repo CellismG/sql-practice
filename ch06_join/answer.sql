@@ -31,3 +31,22 @@ JOIN ORDERS o
 GROUP BY c.C_CUSTKEY, C_NAME
 ORDER BY total
 LIMIT 10;
+
+--Q45 一度も注文していない顧客が何人いるかを表示してください。
+
+SELECT COUNT(*) AS no_order_cnt
+FROM CUSTOMER c
+LEFT JOIN ORDERS o ON c.C_CUSTKEY = o.O_CUSTKEY
+WHERE o.O_ORDERKEY IS NULL;
+
+--Q46 顧客番号が10以下の顧客について、顧客番号・顧客名・注文件数・注文の合計金額を表示してください。注文がない顧客は、件数・金額とも0にしてください。
+
+SELECT C_CUSTKEY, 
+    C_NAME, 
+    COUNT(O_ORDERKEY) AS order_cnt, 
+    COALESCE(SUM(O_TOTALPRICE), 0) AS total
+FROM CUSTOMER c
+LEFT JOIN ORDERS o ON c.C_CUSTKEY = o.o_custkey
+WHERE c.C_CUSTKEY <= 10
+GROUP BY c.C_CUSTKEY, C_NAME
+ORDER BY C_CUSTKEY;
