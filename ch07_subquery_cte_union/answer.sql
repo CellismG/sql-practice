@@ -26,3 +26,15 @@ SELECT order_cnt, COUNT(*) AS customer_cnt
 FROM cust_orders
 GROUP BY order_cnt
 ORDER BY order_cnt ASC;
+
+--Q50 国番号が12（JAPAN）の「顧客の名前」と「仕入先（SUPPLIER）の名前」を、1つの一覧にして表示してください。どちらから来たか分かるように、kind 列に customer / supplier と入れてください。
+
+SELECT 'customer' AS kind, C_NAME AS name
+FROM CUSTOMER 
+WHERE C_NATIONKEY = 12
+UNION ALL
+SELECT 'supplier', S_NAME
+FROM SUPPLIER
+WHERE S_NATIONKEY = 12;
+
+
