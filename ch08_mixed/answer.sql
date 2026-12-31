@@ -62,3 +62,19 @@ FROM NATION n
 LEFT JOIN SUPPLIER s ON n.N_NATIONKEY = s.s_nationkey
 GROUP BY n.N_NAME
 ORDER BY supplier_cnt, n.N_NAME;
+
+--Q58 合計金額が高い注文トップ100のうち、どれか1つでも注文した顧客の名前を、重複なしで、名前の順に表示してください。
+
+WITH top100  AS (
+    SELECT O_CUSTKEY
+    FROM ORDERS
+    ORDER BY O_TOTALPRICE DESC
+    LIMIT 100
+)
+SELECT DISTINCT c.C_NAME
+FROM CUSTOMER c
+JOIN top100 t ON c.C_CUSTKEY = t.O_CUSTKEY
+ORDER BY c.C_NAME;
+
+--Q59 ブランド（P_BRAND）が Brand#13 か Brand#23 の部品について、容器ごとの部品数と平均価格（小数2桁）を出し、部品数の多い順に10件表示してください。
+
