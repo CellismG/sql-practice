@@ -78,3 +78,22 @@ ORDER BY c.C_NAME;
 
 --Q59 ブランド（P_BRAND）が Brand#13 か Brand#23 の部品について、容器ごとの部品数と平均価格（小数2桁）を出し、部品数の多い順に10件表示してください。
 
+SELECT P_CONTAINER,
+    COUNT(P_PARTKEY) AS part_cnt,
+    ROUND(AVG(P_RETAILPRICE), 2) AS avg_price
+FROM PART 
+WHERE P_BRAND = 'Brand#13' 
+    OR P_BRAND = 'Brand#23'
+GROUP BY P_CONTAINER
+ORDER BY part_cnt DESC
+LIMIT 10;
+
+--Q60 「顧客の残高の最大値」と「仕入先の残高（S_ACCTBAL）の最大値」を、2行の一覧にして表示してください。kind 列には customer / supplier と入れてください。
+
+SELECT 'customer' AS kind,
+    MAX(C_ACCTBAL) AS max_balance
+FROM CUSTOMER
+UNION ALL 
+SELECT 'supplier' AS kind,
+    MAX(S_ACCTBAL) AS max_balance
+FROM SUPPLIER;
