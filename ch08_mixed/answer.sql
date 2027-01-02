@@ -27,7 +27,7 @@ GROUP BY n.N_NAME
 ORDER BY avg_balance DESC
 LIMIT 5;
 
---Q554 1998年の注文のうち、注文優先度が 1-URGENT のものについて、月ごとの件数を、月の順に表示してください。月は「その月の1日」の日付で表してください。
+--Q54 1998年の注文のうち、注文優先度が 1-URGENT のものについて、月ごとの件数を、月の順に表示してください。月は「その月の1日」の日付で表してください。
 
 SELECT DATE_TRUNC(MONTH, O_ORDERDATE) AS order_date, COUNT(*) AS order_cnt
 FROM ORDERS 
